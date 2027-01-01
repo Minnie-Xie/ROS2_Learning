@@ -1,0 +1,19 @@
+# ROS2 编译产生的文件
+build/
+install/
+log/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# Jupyter 缓存
+.ipynb_checkpoints/
+
+# VS Code 配置
+.vscode/
+
+# 编译产物
+*.o
+*.out
+
