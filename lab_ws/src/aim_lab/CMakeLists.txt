@@ -9,5 +9,12 @@ foreach(target hub chassis)
   ament_target_dependencies(${target} rclcpp geometry_msgs std_msgs)
   install(TARGETS ${target} DESTINATION lib/${PROJECT_NAME})
 endforeach()
+# Lesson 02: offline PID example, independent of hub/chassis.
+add_executable(pid_test src/pid_test.cpp src/pid_test_controller.cpp)
+target_compile_features(pid_test PRIVATE cxx_std_17)
+target_include_directories(pid_test PRIVATE include)
+ament_target_dependencies(pid_test rclcpp std_msgs)
+install(TARGETS pid_test DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY launch DESTINATION share/${PROJECT_NAME})
 ament_package()
+
